@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Copiloto Detector</string>
+    <string name="accessibility_service_label">Copiloto Detector (Leitura de Ofertas)</string>
+    <string name="accessibility_service_summary">Observa apenas a interface do Uber Driver para detectar ofertas localmente.</string>
+    <string name="accessibility_service_description">O Copiloto Detector utiliza o Serviço de Acessibilidade exclusivamente em modo de leitura local para identificar cartões de ofertas de viagem no Uber Driver, extrair valores, distâncias e tempos e medir a latência de detecção. Não realiza cliques automáticos, não aceita nem recusa viagens e não envia dados para servidores externos.</string>
+
+    <string name="nav_dashboard">Painel</string>
+    <string name="nav_history">Histórico</string>
+    <string name="nav_diagnostics">Diagnóstico</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <string name="status_accessibility_enabled">Acessibilidade habilitada</string>
+    <string name="status_accessibility_disabled">Acessibilidade desabilitada</string>
+    <string name="status_uber_installed">Uber Driver instalado</string>
+    <string name="status_uber_not_installed">Uber Driver não instalado</string>
+    <string name="status_uber_in_use">Uber Driver em uso</string>
+    <string name="status_uber_not_in_use">Uber Driver fora de foco</string>
+    <string name="status_monitoring_active">Monitoramento ativo</string>
+    <string name="status_monitoring_inactive">Monitoramento inativo</string>
+
+    <string name="action_open_accessibility">Abrir Acessibilidade</string>
+    <string name="action_refresh_status">Atualizar estado</string>
+    <string name="action_run_simulated_test">Executar teste simulado</string>
+    <string name="action_clear_history">Limpar histórico</string>
+
+    <string name="field_not_available">Não disponível</string>
+    <string name="field_not_recognized">Não reconhecido</string>
+    <string name="field_inconclusive">Leitura inconclusiva</string>
+    <string name="field_identified">Identificado</string>
+</resources>

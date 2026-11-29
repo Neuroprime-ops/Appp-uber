@@ -1,0 +1,1491 @@
+# ORDEM MESTRE DEFINITIVA DE EXECUÇÃO — COPILOTO DETECTOR ANDROID
+## Desenvolvimento integral de aplicativo Android nativo para detecção automática de ofertas do Uber Driver
+
+**VERSÃO:** 2.0 — ESPECIFICAÇÃO EXECUTIVA E TÉCNICA
+**PROJETO:** Copiloto Uber
+**PRODUTO:** Copiloto Detector
+**TIPO:** Aplicativo Android nativo
+**OBJETIVO:** Construir, compilar e entregar um protótipo funcional, instalável e tecnicamente verificável.
+
+---
+
+# 1. MISSÃO PRINCIPAL
+
+Atue como uma equipe sênior multidisciplinar composta por:
+
+- Arquiteto de software Android.
+- Engenheiro Android especializado em Kotlin.
+- Especialista em Jetpack Compose.
+- Especialista em Android AccessibilityService.
+- Engenheiro de processamento de eventos.
+- Especialista em reconhecimento de texto e OCR.
+- Engenheiro de banco de dados local.
+- Especialista em testes automatizados.
+- Especialista em segurança e privacidade Android.
+
+Sua missão é **DESENVOLVER O APLICATIVO COMPLETO**, e não apenas produzir um planejamento, protótipo visual, documentação ou demonstração simulada.
+
+O produto deverá se chamar **COPILOTO DETECTOR**.
+
+Ele será o primeiro componente tecnológico do projeto Copiloto Uber e terá a responsabilidade de observar a interface do Uber Driver, identificar automaticamente quando uma oferta de viagem for apresentada, extrair os dados disponíveis e registrar tecnicamente cada ocorrência.
+
+A prioridade absoluta é construir um mecanismo real de detecção por acessibilidade do Android.
+
+A interface deverá ser construída em torno dessa funcionalidade, e não o contrário.
+
+**Regra fundamental:** não considere uma funcionalidade concluída apenas porque existe uma tela, uma classe, um botão ou um exemplo de código. A implementação precisa estar integrada ao aplicativo e funcionar de acordo com os recursos disponíveis no ambiente de desenvolvimento.
+
+---
+
+# 2. RESULTADO FINAL EXIGIDO
+
+Entregue um projeto Android nativo completo, organizado, compilável e preparado para instalação em dispositivo físico.
+
+O aplicativo deverá:
+
+1. Ser instalado normalmente em um celular Android.
+2. Solicitar ao usuário a habilitação manual do serviço de acessibilidade.
+3. Identificar quando o Uber Driver estiver em uso.
+4. Receber eventos reais de acessibilidade do Android.
+5. Examinar a árvore de elementos disponibilizada pelo aplicativo monitorado.
+6. Identificar alterações compatíveis com a apresentação de uma oferta.
+7. Extrair os dados disponíveis.
+8. Distinguir informações identificadas de informações ausentes ou inconclusivas.
+9. Evitar registrar repetidamente a mesma oferta.
+10. Armazenar os resultados localmente.
+11. Apresentar os dados na interface do Copiloto Detector.
+12. Registrar horários e medir a latência de processamento.
+13. Disponibilizar histórico e diagnóstico.
+14. Permitir que o usuário saiba quando o monitoramento está ativo.
+
+A arquitetura deverá permitir a incorporação futura de um motor de análise financeira, sem implementar essa funcionalidade nesta versão.
+
+---
+
+# 3. LIMITES FUNCIONAIS DESTA VERSÃO
+
+Esta versão é exclusivamente um detector e leitor de ofertas.
+
+## 3.1 Funcionalidades autorizadas
+
+- Monitoramento por AccessibilityService.
+- Recebimento de eventos do Android.
+- Identificação de alterações na interface do Uber Driver.
+- Leitura de elementos acessíveis.
+- Extração e normalização de textos.
+- Identificação de possíveis ofertas.
+- Deduplicação de eventos.
+- OCR secundário, quando permitido e necessário.
+- Registro de dados.
+- Histórico local.
+- Diagnóstico técnico.
+- Medição de latência.
+- Apresentação dos resultados.
+
+## 3.2 Funcionalidades expressamente proibidas nesta versão
+
+Não implementar:
+
+- Aceitação automática de viagens.
+- Rejeição automática de viagens.
+- Cliques automáticos.
+- Interação automática com botões do Uber.
+- Controle remoto da interface.
+- Decisões automáticas sobre aceitar ou rejeitar corridas.
+- Comandos de voz.
+- Assistente conversacional.
+- Integração com contas financeiras.
+- Integração com pagamentos.
+- Envio automático de informações para servidores externos.
+- Monitoramento indiscriminado de outros aplicativos.
+
+Não desenvolver mecanismos para contornar proteções do Android ou do Uber.
+
+A possibilidade de expansão futura não autoriza antecipar essas funcionalidades.
+
+---
+
+# 4. TECNOLOGIAS E PADRÕES OBRIGATÓRIOS
+
+Utilize preferencialmente:
+
+| Componente | Tecnologia |
+|---|---|
+| Linguagem | Kotlin |
+| Plataforma | Android nativo |
+| Interface | Jetpack Compose |
+| Monitoramento | Android AccessibilityService |
+| Eventos | AccessibilityEvent |
+| Leitura da interface | AccessibilityNodeInfo |
+| Processamento assíncrono | Kotlin Coroutines |
+| Estado da interface | StateFlow / ViewModel |
+| Persistência | Room |
+| OCR secundário | Google ML Kit Text Recognition |
+| Captura de tela | MediaProjection, somente se necessária e autorizada |
+| Injeção de dependência | Solução simples e compatível com o porte do projeto |
+| Testes | JUnit e testes instrumentados quando aplicáveis |
+| Build | Gradle com Kotlin DSL |
+
+Utilize versões estáveis e compatíveis das dependências disponíveis no ambiente.
+
+Não invente versões de bibliotecas.
+
+Antes de implementar, verifique a compatibilidade entre:
+
+- Android Gradle Plugin.
+- Gradle.
+- Kotlin.
+- Compose.
+- Room.
+- ML Kit.
+- SDK de compilação.
+- SDK mínimo.
+
+Escolha um `minSdk` compatível com os recursos utilizados e justifique tecnicamente a escolha na documentação.
+
+Utilize um `targetSdk` compatível com as exigências atuais do Android e com as APIs disponíveis no ambiente.
+
+O projeto deverá possuir identificador de pacote próprio. Utilize como padrão:
+
+`com.copiloto.detector`
+
+Caso exista algum conflito técnico, documente a alteração.
+
+Não dependa de conexão com a internet para a detecção básica.
+
+---
+
+# 5. ETAPA ZERO — INSPEÇÃO DO AMBIENTE E VIABILIDADE
+
+Antes de criar os arquivos, examine o ambiente de desenvolvimento.
+
+Identifique:
+
+- Se o ambiente permite criar projetos Android nativos.
+- Se possui suporte a Kotlin.
+- Se permite criar e editar arquivos Gradle.
+- Se possui suporte ao Android SDK.
+- Se possui ferramentas de compilação.
+- Se permite executar testes.
+- Se permite gerar APK.
+- Se permite acessar logs de compilação.
+- Se possui emulador ou dispositivo físico disponível.
+
+Não presuma que o ambiente consegue executar todas essas operações.
+
+Se estiver utilizando um ambiente que não oferece suporte direto à criação e compilação de projetos Android nativos, não substitua o aplicativo por uma aplicação web ou demonstração visual.
+
+Nesse caso, produza a estrutura real do projeto Android, seus arquivos-fonte e as instruções necessárias para compilação em um ambiente Android compatível.
+
+Apresente uma tabela inicial:
+
+| Capacidade | Situação |
+|---|---|
+| Criar projeto Android | Confirmada / Não confirmada |
+| Criar código Kotlin | Confirmada / Não confirmada |
+| Configurar AccessibilityService | Confirmada / Não confirmada |
+| Compilar projeto | Confirmada / Não confirmada |
+| Executar testes | Confirmada / Não confirmada |
+| Gerar APK | Confirmada / Não confirmada |
+| Testar em dispositivo físico | Confirmada / Não confirmada |
+
+Não declare capacidade que não tenha sido verificada.
+
+Depois da inspeção, prossiga com a implementação utilizando a melhor alternativa tecnicamente disponível.
+
+---
+
+# 6. ARQUITETURA GERAL
+
+Organize o projeto em camadas independentes.
+
+Utilize uma estrutura semelhante à seguinte, adaptando-a se houver uma justificativa técnica melhor:
+
+```text
+app/
+ └── src/
+     ├── main/
+     │   ├── java/com/copiloto/detector/
+     │   │   ├── MainActivity.kt
+     │   │   │
+     │   │   ├── accessibility/
+     │   │   │   ├── UberAccessibilityService.kt
+     │   │   │   ├── AccessibilityEventProcessor.kt
+     │   │   │   ├── AccessibilityTreeReader.kt
+     │   │   │   └── AccessibilityConfig.kt
+     │   │   │
+     │   │   ├── detection/
+     │   │   │   ├── OfferDetector.kt
+     │   │   │   ├── OfferClassifier.kt
+     │   │   │   ├── OfferFingerprint.kt
+     │   │   │   └── EventDeduplicator.kt
+     │   │   │
+     │   │   ├── extraction/
+     │   │   │   ├── OfferExtractor.kt
+     │   │   │   ├── TextNormalizer.kt
+     │   │   │   ├── MoneyParser.kt
+     │   │   │   ├── DistanceParser.kt
+     │   │   │   ├── DurationParser.kt
+     │   │   │   └── ExtractionResult.kt
+     │   │   │
+     │   │   ├── ocr/
+     │   │   │   ├── OcrProcessor.kt
+     │   │   │   ├── ScreenCaptureManager.kt
+     │   │   │   └── OcrResultMapper.kt
+     │   │   │
+     │   │   ├── data/
+     │   │   │   ├── AppDatabase.kt
+     │   │   │   ├── OfferDao.kt
+     │   │   │   ├── EventDao.kt
+     │   │   │   ├── OfferEntity.kt
+     │   │   │   └── EventEntity.kt
+     │   │   │
+     │   │   ├── repository/
+     │   │   │   └── OfferRepository.kt
+     │   │   │
+     │   │   ├── monitoring/
+     │   │   │   ├── MonitoringState.kt
+     │   │   │   └── MonitoringManager.kt
+     │   │   │
+     │   │   ├── diagnostics/
+     │   │   │   ├── DiagnosticManager.kt
+     │   │   │   ├── DiagnosticLogger.kt
+     │   │   │   └── LatencyMetrics.kt
+     │   │   │
+     │   │   └── ui/
+     │   │       ├── DashboardScreen.kt
+     │   │       ├── HistoryScreen.kt
+     │   │       ├── DiagnosticScreen.kt
+     │   │       ├── SettingsScreen.kt
+     │   │       └── components/
+     │   │
+     │   ├── res/
+     │   │   ├── values/
+     │   │   └── xml/
+     │   │       └── accessibility_service_config.xml
+     │   │
+     │   └── AndroidManifest.xml
+     │
+     └── test/
+         └── java/com/copiloto/detector/
+```
+
+Essa estrutura é uma referência de organização.
+
+Não crie arquivos vazios apenas para preencher diretórios. Cada arquivo deverá ter uma responsabilidade concreta e estar integrado ao funcionamento do aplicativo.
+
+Evite concentrar toda a lógica em uma única classe.
+
+---
+
+# 7. IMPLEMENTAÇÃO REAL DO ACCESSIBILITYSERVICE
+
+## 7.1 Requisito central
+
+Implemente uma classe concreta:
+
+`UberAccessibilityService.kt`
+
+Ela deverá estender diretamente:
+
+`AccessibilityService`
+
+Não basta criar uma classe auxiliar com esse nome.
+
+A classe deverá implementar corretamente:
+
+- `onServiceConnected()`
+- `onAccessibilityEvent()`
+- `onInterrupt()`
+- Encerramento e liberação de recursos quando aplicável.
+
+O serviço deverá receber eventos reais disponibilizados pelo Android.
+
+## 7.2 Configuração do serviço
+
+Implemente corretamente:
+
+- Declaração no AndroidManifest.xml.
+- Permissão de vinculação exigida pelo Android para AccessibilityService.
+- Intent filter correspondente.
+- Referência ao XML de configuração.
+- Descrição compreensível da finalidade do serviço.
+- Configuração dos eventos necessários.
+- Configuração de feedback adequada.
+- Flags compatíveis com as operações realizadas.
+
+O serviço deverá ser habilitado manualmente pelo usuário nas configurações de acessibilidade.
+
+Não tente habilitar o serviço automaticamente.
+
+Não utilize permissões ou mecanismos desnecessários.
+
+## 7.3 Eventos monitorados
+
+Avalie e configure os eventos relevantes, incluindo quando aplicáveis:
+
+- `TYPE_WINDOW_STATE_CHANGED`
+- `TYPE_WINDOW_CONTENT_CHANGED`
+- `TYPE_VIEW_TEXT_CHANGED`
+- `TYPE_VIEW_SCROLLED`
+- `TYPE_WINDOWS_CHANGED`
+- Outros eventos necessários e justificados tecnicamente.
+
+Não habilite todos os eventos indiscriminadamente.
+
+A configuração deverá buscar equilíbrio entre:
+
+- Velocidade de detecção.
+- Consumo de bateria.
+- Quantidade de eventos.
+- Processamento redundante.
+- Estabilidade do serviço.
+
+## 7.4 Identificação do Uber Driver
+
+O serviço deverá identificar o pacote de origem de cada evento.
+
+Utilize uma estratégia de identificação configurável.
+
+Considere o pacote conhecido do Uber Driver, mas valide sua presença no dispositivo e não dependa cegamente de um identificador fixo.
+
+A aplicação deverá:
+
+1. Receber o evento.
+2. Identificar o pacote de origem.
+3. Verificar se pertence ao aplicativo monitorado.
+4. Ignorar eventos de outros aplicativos.
+5. Processar somente os eventos relevantes.
+
+Se o aplicativo não estiver instalado, informar isso na interface.
+
+Se o pacote não puder ser confirmado, apresentar uma mensagem clara e permitir diagnóstico.
+
+Não monitorar indiscriminadamente conversas, notificações ou informações de outros aplicativos.
+
+## 7.5 Leitura da árvore de acessibilidade
+
+Implemente um leitor de árvore utilizando `AccessibilityNodeInfo`.
+
+O leitor deverá:
+
+- Obter a raiz da janela quando disponível.
+- Percorrer os elementos acessíveis.
+- Identificar textos.
+- Identificar descrições de conteúdo.
+- Identificar classes dos elementos.
+- Registrar informações estruturais úteis.
+- Tratar elementos nulos.
+- Evitar recursão excessiva.
+- Limitar a profundidade e quantidade de nós processados.
+- Evitar bloqueios da thread principal.
+- Liberar recursos quando necessário.
+
+Não presuma que todos os textos exibidos visualmente estarão disponíveis na árvore.
+
+O leitor deverá preservar a hierarquia suficiente para permitir compreender quais textos pertencem ao mesmo conjunto de informações.
+
+Quando tecnicamente viável, registrar:
+
+- Texto do elemento.
+- Content description.
+- Classe.
+- Estado de visibilidade.
+- Identificação estrutural disponível.
+- Posição relativa na hierarquia.
+
+Não armazenar dados sem relação com a finalidade do aplicativo.
+
+---
+
+# 8. MOTOR DE DETECÇÃO DE OFERTAS
+
+Implemente um componente independente chamado `OfferDetector`.
+
+Sua função será analisar os eventos e os elementos extraídos para identificar se existe uma possível oferta de viagem.
+
+Não classifique qualquer alteração de tela como uma oferta.
+
+## 8.1 Estratégia de identificação
+
+Utilize uma combinação de sinais:
+
+- Presença de valores monetários.
+- Presença de distâncias.
+- Presença de tempos.
+- Textos característicos de ofertas.
+- Combinação de informações de embarque e destino.
+- Estrutura dos elementos.
+- Alterações em relação ao estado anterior.
+- Sequência temporal dos eventos.
+
+Não dependa de uma única palavra ou de um único valor.
+
+Os critérios deverão ser organizados de forma configurável, permitindo ajustes sem reescrever toda a arquitetura.
+
+## 8.2 Classificação
+
+Cada evento processado deverá receber uma classificação:
+
+1. Oferta provável.
+2. Oferta identificada.
+3. Atualização de oferta.
+4. Evento repetido.
+5. Oferta desapareceu.
+6. Alteração de interface sem oferta.
+7. Dados insuficientes.
+8. Evento inconclusivo.
+
+Não utilizar a classificação “oferta confirmada” quando os sinais disponíveis não forem suficientes.
+
+A interface deverá distinguir claramente uma identificação provável de uma identificação com evidências suficientes.
+
+## 8.3 Máquina de estados
+
+Implemente uma máquina de estados para acompanhar o ciclo de vida da oferta.
+
+Estados sugeridos:
+
+```text
+IDLE
+  ↓
+POSSIBLE_OFFER
+  ↓
+OFFER_IDENTIFIED
+  ↓
+OFFER_UPDATED
+  ↓
+OFFER_DISMISSED
+```
+
+Também deverá existir tratamento para:
+
+- Eventos repetidos.
+- Dados incompletos.
+- Falha de leitura.
+- Perda de janela.
+- Interrupção do serviço.
+
+A transição de estado deverá depender das evidências disponíveis.
+
+Não presumir que o desaparecimento de uma oferta significa que ela foi aceita. O sistema não deverá inferir uma ação do motorista sem evidência.
+
+---
+
+# 9. EXTRAÇÃO E NORMALIZAÇÃO DOS DADOS
+
+Implemente um mecanismo de extração independente do serviço de acessibilidade.
+
+O serviço fornece os elementos; o extrator interpreta os dados.
+
+## 9.1 Campos obrigatórios de investigação
+
+O sistema deverá procurar identificar:
+
+| Campo | Descrição |
+|---|---|
+| Valor da oferta | Valor monetário apresentado |
+| Distância até embarque | Deslocamento até o passageiro |
+| Tempo até embarque | Tempo estimado até o passageiro |
+| Distância da viagem | Distância total da viagem |
+| Tempo da viagem | Duração estimada da viagem |
+| Origem | Local de embarque |
+| Destino | Local de desembarque |
+| Informações adicionais | Outros dados apresentados |
+
+Não inventar valores.
+
+Não preencher automaticamente dados ausentes com estimativas.
+
+## 9.2 Estado individual de cada campo
+
+Cada campo deverá possuir:
+
+- `IDENTIFIED`
+- `NOT_AVAILABLE`
+- `NOT_RECOGNIZED`
+- `INCONCLUSIVE`
+
+Além do estado, armazenar:
+
+- Valor normalizado.
+- Texto original.
+- Fonte da informação.
+- Horário de extração.
+- Confiança da interpretação, quando houver critério mensurável.
+
+A confiança não deverá ser um número arbitrário apresentado como precisão científica.
+
+## 9.3 Valor monetário
+
+Implemente interpretação de formatos brasileiros:
+
+- R$ 12,50
+- R$ 12.50
+- 12,50
+- 12.5, quando o contexto permitir interpretação segura.
+
+Armazene valores monetários em centavos ou outro formato decimal exato.
+
+Não utilize `Float` ou `Double` para representar valores financeiros.
+
+Quando houver ambiguidade, marque o campo como inconclusivo.
+
+## 9.4 Distâncias
+
+Reconheça formatos como:
+
+- 1 km
+- 1,5 km
+- 1.5 km
+- 850 m
+- 12 km
+
+Normalize internamente para uma unidade consistente.
+
+Mantenha separados:
+
+- Distância até o embarque.
+- Distância total da viagem.
+
+É proibido confundir esses campos.
+
+## 9.5 Tempos
+
+Reconheça formatos como:
+
+- 5 min.
+- 10 minutos.
+- 1 h 20 min.
+- 00:35.
+
+Normalize para segundos ou outra unidade interna consistente.
+
+Mantenha separados:
+
+- Tempo até o embarque.
+- Tempo estimado da viagem.
+
+## 9.6 Origem e destino
+
+Não confundir nomes de ruas, bairros ou referências visuais com informações completas de endereço.
+
+Preserve o texto exatamente como disponibilizado.
+
+Se não for possível distinguir origem de destino, não atribua os campos por suposição.
+
+---
+
+# 10. DEDUPLICAÇÃO E IDENTIDADE DA OFERTA
+
+Implemente um mecanismo próprio de deduplicação.
+
+O Android pode entregar vários eventos relacionados à mesma alteração da interface.
+
+O aplicativo não deverá gerar dezenas de ofertas iguais por causa de eventos repetidos.
+
+## 10.1 Identificação
+
+Crie uma identidade técnica da oferta utilizando uma combinação de:
+
+- Texto original normalizado.
+- Valor.
+- Distâncias.
+- Tempos.
+- Origem e destino, quando disponíveis.
+- Estrutura dos elementos.
+- Sequência temporal.
+- Estado anterior.
+
+Utilize uma impressão digital da oferta, ou `fingerprint`, sem depender exclusivamente do valor monetário.
+
+## 10.2 Regras
+
+Distinguir:
+
+- Mesmo conteúdo recebido novamente.
+- Mesma oferta com dados adicionais.
+- Oferta atualizada.
+- Nova oferta com características semelhantes.
+- Oferta encerrada.
+- Evento sem relação com a oferta atual.
+
+Duas ofertas diferentes podem apresentar o mesmo valor.
+
+Portanto, não utilizar o valor isoladamente para identificar uma oferta.
+
+Implemente uma janela temporal de deduplicação configurável e documente os critérios.
+
+Quando não houver evidência suficiente para distinguir duas ocorrências, registrar a incerteza em vez de fundi-las automaticamente.
+
+---
+
+# 11. OCR SECUNDÁRIO
+
+A acessibilidade será sempre o mecanismo principal.
+
+O OCR será utilizado somente quando houver uma possível oferta e os dados necessários não estiverem disponíveis na árvore de acessibilidade.
+
+## 11.1 Fluxo obrigatório
+
+```text
+Evento de acessibilidade
+        ↓
+Leitura da árvore
+        ↓
+Extração dos textos
+        ↓
+Verificação dos campos ausentes
+        ↓
+É necessário OCR?
+        ↓
+Sim → Verificar autorização de captura
+        ↓
+Captura permitida?
+        ↓
+Sim → Processar imagem com ML Kit
+        ↓
+Interpretar texto
+        ↓
+Complementar campos ausentes
+        ↓
+Registrar origem dos dados
+```
+
+Se os dados estiverem disponíveis pela acessibilidade, não executar OCR desnecessariamente.
+
+## 11.2 Captura de tela
+
+A implementação deverá respeitar os mecanismos oficiais do Android.
+
+Se utilizar MediaProjection:
+
+- Solicitar consentimento explícito.
+- Explicar ao usuário a finalidade.
+- Utilizar as exigências de serviço em primeiro plano aplicáveis à versão do Android.
+- Respeitar as restrições de captura.
+- Encerrar a captura quando não for mais necessária.
+- Não manter gravação contínua.
+- Não armazenar imagens sem necessidade.
+- Não capturar outros aplicativos indiscriminadamente.
+
+A captura deverá ocorrer apenas dentro das permissões e condições autorizadas.
+
+Se o Android ou o Uber bloquear a captura, registrar a limitação.
+
+Não tentar contornar bloqueios de tela segura.
+
+## 11.3 ML Kit
+
+Quando viável, utilize ML Kit Text Recognition.
+
+O processamento deverá:
+
+- Receber uma imagem autorizada.
+- Identificar os blocos de texto.
+- Preservar a ordem e posição relativa.
+- Encaminhar os resultados ao extrator.
+- Identificar quais dados vieram do OCR.
+- Evitar substituir informações mais confiáveis da acessibilidade sem justificativa.
+
+Não utilizar OCR contínuo.
+
+---
+
+# 12. MODELO DE DADOS E BANCO LOCAL
+
+Utilize Room para persistência.
+
+Crie entidades específicas para:
+
+## 12.1 Oferta
+
+Campos mínimos:
+
+- ID interno.
+- Fingerprint.
+- Data e horário de criação.
+- Data e horário da última atualização.
+- Valor.
+- Distância até embarque.
+- Tempo até embarque.
+- Distância total.
+- Tempo total.
+- Origem.
+- Destino.
+- Estado de identificação.
+- Texto original.
+- Método de extração.
+- Estado individual dos campos.
+
+## 12.2 Evento
+
+Campos mínimos:
+
+- ID.
+- Tipo de evento.
+- Pacote de origem.
+- Data e horário de recebimento.
+- Data e horário de processamento.
+- Resultado da classificação.
+- Oferta associada, quando houver.
+- Informações técnicas necessárias ao diagnóstico.
+
+## 12.3 Métricas
+
+Registrar:
+
+- Tempo de recebimento.
+- Tempo de leitura da árvore.
+- Tempo de extração.
+- Tempo de classificação.
+- Tempo de deduplicação.
+- Tempo de OCR, quando utilizado.
+- Tempo total de processamento.
+
+Não armazenar imagens ou dados pessoais desnecessários.
+
+## 12.4 Histórico
+
+O histórico deverá permitir:
+
+- Consultar ofertas anteriores.
+- Visualizar os campos identificados.
+- Visualizar campos inconclusivos.
+- Consultar o método utilizado.
+- Consultar o horário.
+- Consultar a latência.
+- Excluir registros.
+
+Implemente exclusão efetiva dos registros locais correspondentes.
+
+---
+
+# 13. MEDIÇÃO DE LATÊNCIA
+
+A velocidade de detecção é uma característica central do projeto.
+
+Implemente medições com relógio monotônico para calcular intervalos de processamento.
+
+Registre, no mínimo:
+
+| Marco | Descrição |
+|---|---|
+| T0 | Evento recebido pelo serviço |
+| T1 | Início da leitura da árvore |
+| T2 | Leitura concluída |
+| T3 | Extração iniciada |
+| T4 | Extração concluída |
+| T5 | Classificação concluída |
+| T6 | Registro concluído |
+| T7 | OCR concluído, quando utilizado |
+
+Calcule:
+
+- Tempo de leitura.
+- Tempo de extração.
+- Tempo de classificação.
+- Tempo de persistência.
+- Tempo de OCR.
+- Tempo total interno.
+
+Não confundir tempo de processamento interno com o tempo transcorrido desde que o Uber começou a disponibilizar a oferta.
+
+O aplicativo não tem necessariamente acesso ao instante exato em que a oferta surgiu nos servidores do Uber.
+
+Portanto, não afirmar que o Copiloto detectou a oferta antes de sua apresentação.
+
+Exibir os resultados com precisão e sem alegações não comprovadas.
+
+---
+
+# 14. INTERFACE DO APLICATIVO
+
+Desenvolva uma interface moderna, funcional e simples.
+
+Nome: **COPILOTO DETECTOR**
+
+A identidade visual deverá transmitir tecnologia, precisão e confiabilidade.
+
+Utilize:
+
+- Fundo escuro ou azul-marinho.
+- Elementos de alto contraste.
+- Tipografia legível.
+- Indicadores de status claros.
+- Organização visual objetiva.
+- Layout adaptável a diferentes tamanhos de tela.
+
+Evite excesso de elementos decorativos.
+
+## 14.1 Tela principal — Dashboard
+
+Apresentar:
+
+**Status do serviço**
+- Acessibilidade habilitada.
+- Acessibilidade desabilitada.
+- Uber Driver instalado.
+- Uber Driver em uso.
+- Monitoramento ativo.
+- Monitoramento inativo.
+- Último evento recebido.
+
+**Última oferta**
+- Valor.
+- Distância até embarque.
+- Tempo até embarque.
+- Distância da viagem.
+- Tempo da viagem.
+- Origem.
+- Destino.
+- Estado de cada campo.
+- Método de leitura.
+
+**Desempenho**
+- Eventos recebidos.
+- Possíveis ofertas identificadas.
+- Ofertas com leitura completa.
+- Ofertas com leitura incompleta.
+- Eventos descartados.
+- Latência média.
+- Último tempo de processamento.
+
+## 14.2 Tela de histórico
+
+Exibir uma lista cronológica das ofertas.
+
+Cada item deverá permitir abrir os detalhes.
+
+Os detalhes deverão apresentar:
+
+- Dados extraídos.
+- Textos originais.
+- Campos não identificados.
+- Fonte dos dados.
+- Horários.
+- Latência.
+- Resultado da classificação.
+
+## 14.3 Tela de diagnóstico
+
+Apresentar:
+
+- Estado do AccessibilityService.
+- Pacote monitorado.
+- Último evento recebido.
+- Quantidade de eventos.
+- Tipos de eventos.
+- Quantidade de nós examinados.
+- Quantidade de textos encontrados.
+- Erros de leitura.
+- Tempo de processamento.
+- Estado do OCR.
+- Limitações identificadas.
+
+Os logs não deverão expor informações desnecessárias.
+
+## 14.4 Tela de configurações
+
+Permitir:
+
+- Consultar o estado da acessibilidade.
+- Abrir configurações de acessibilidade.
+- Consultar instruções de habilitação.
+- Consultar permissões.
+- Configurar diagnóstico.
+- Limpar histórico.
+- Consultar informações da versão.
+
+## 14.5 Botões funcionais
+
+Implementar ações reais para:
+
+- Abrir configurações de acessibilidade.
+- Consultar histórico.
+- Abrir diagnóstico.
+- Executar teste simulado.
+- Limpar histórico.
+- Atualizar o estado do serviço.
+
+Não criar botões decorativos ou sem ação.
+
+Não apresentar um botão “ativar acessibilidade” que prometa habilitar o serviço diretamente. A ativação deverá ocorrer nas configurações oficiais do Android.
+
+---
+
+# 15. COMUNICAÇÃO ENTRE SERVIÇO E INTERFACE
+
+O AccessibilityService e a interface deverão compartilhar o estado de maneira confiável.
+
+Implemente uma arquitetura apropriada utilizando repositório, banco local e fluxo de estado.
+
+A interface deverá atualizar automaticamente quando:
+
+- O serviço for habilitado.
+- O serviço for desabilitado.
+- O Uber Driver for identificado.
+- Um evento for recebido.
+- Uma oferta for identificada.
+- Uma oferta for atualizada.
+- Uma leitura falhar.
+- Ocorrrer uma interrupção.
+
+Não depender de o usuário abrir e fechar telas para atualizar os dados.
+
+Não manter referências indevidas à Activity dentro do serviço.
+
+Evitar vazamentos de memória.
+
+O funcionamento do serviço deverá ser independente do ciclo de vida da interface.
+
+---
+
+# 16. CICLO DE VIDA, DESEMPENHO E ESTABILIDADE
+
+O aplicativo deverá tratar corretamente:
+
+- Inicialização do serviço.
+- Desabilitação manual.
+- Reinicialização do processo.
+- Mudança de aplicativo em primeiro plano.
+- Perda da janela monitorada.
+- Interrupção do serviço.
+- Falhas de leitura.
+- Falhas de OCR.
+- Ausência de conexão.
+- Falta de espaço de armazenamento.
+- Reinicialização do dispositivo.
+
+Não prometer funcionamento ininterrupto em situações nas quais o Android possa encerrar o processo.
+
+Não utilizar serviços em primeiro plano sem necessidade ou sem cumprir as regras da plataforma.
+
+O monitoramento deverá consumir recursos de forma proporcional.
+
+Implemente:
+
+- Limites de processamento por evento.
+- Evitação de leituras simultâneas redundantes.
+- Controle de concorrência.
+- Cancelamento de tarefas obsoletas.
+- Tratamento de exceções.
+- Logs técnicos controlados.
+
+Não bloquear a thread principal.
+
+Não executar OCR ou processamento pesado diretamente dentro de `onAccessibilityEvent()`.
+
+O evento deverá ser recebido rapidamente e encaminhado ao processamento apropriado, respeitando o ciclo de vida dos objetos de acessibilidade.
+
+Não guardar objetos `AccessibilityNodeInfo` para utilização posterior sem observar suas restrições de validade e ciclo de vida. Extraia os dados necessários durante a janela segura de acesso.
+
+---
+
+# 17. PRIVACIDADE E SEGURANÇA
+
+A privacidade deverá ser incorporada à arquitetura desde o início.
+
+Requisitos:
+
+1. Processamento local como padrão.
+2. Nenhum envio automático de ofertas para servidores externos.
+3. Nenhuma transmissão de dados para serviços de IA.
+4. Nenhuma coleta indiscriminada de conteúdo de outros aplicativos.
+5. Nenhum armazenamento de senhas ou credenciais.
+6. Nenhuma captura contínua de tela.
+7. Nenhum armazenamento desnecessário de imagens.
+8. Histórico sob controle do usuário.
+9. Exclusão dos dados locais.
+10. Transparência sobre o funcionamento do serviço.
+
+Explique na interface por que a acessibilidade é necessária e quais dados serão processados.
+
+O serviço deverá observar somente o aplicativo selecionado.
+
+Não utilizar a acessibilidade para realizar ações de controle na interface do Uber.
+
+Respeitar as políticas aplicáveis do Android, do Google Play e do Uber.
+
+A utilização de AccessibilityService deverá ter finalidade legítima, claramente informada e compatível com as regras de distribuição e uso da plataforma.
+
+---
+
+# 18. TESTES AUTOMATIZADOS
+
+Crie testes reais para os componentes independentes.
+
+Não considerar como teste a simples abertura de uma tela.
+
+## 18.1 Testes de extração
+
+Testar:
+
+- Valores monetários brasileiros.
+- Valores sem símbolo monetário.
+- Distâncias em quilômetros.
+- Distâncias em metros.
+- Tempos em minutos.
+- Tempos em horas e minutos.
+- Textos com espaços e quebras de linha.
+- Textos incompletos.
+- Textos ambíguos.
+- Ausência de dados.
+
+## 18.2 Testes de classificação
+
+Testar:
+
+- Oferta provável.
+- Oferta identificada.
+- Evento irrelevante.
+- Mudança de tela.
+- Atualização de oferta.
+- Desaparecimento.
+- Informação insuficiente.
+
+## 18.3 Testes de deduplicação
+
+Testar:
+
+- Evento repetido.
+- Mesma oferta com textos diferentes.
+- Oferta atualizada.
+- Duas ofertas com valores iguais.
+- Duas ofertas com informações semelhantes.
+- Ausência de fingerprint suficiente.
+
+## 18.4 Testes de armazenamento
+
+Testar:
+
+- Inserção.
+- Consulta.
+- Atualização.
+- Exclusão.
+- Recuperação após reinicialização do processo.
+- Integridade dos dados.
+
+## 18.5 Testes do serviço
+
+Criar testes apropriados para a lógica de processamento dos eventos.
+
+Quando não for possível simular o serviço completo em teste automatizado, separar a lógica de negócio do Android para permitir testes unitários.
+
+Não declarar que um teste unitário comprova o funcionamento real do AccessibilityService.
+
+## 18.6 Teste de diagnóstico
+
+Criar um modo de diagnóstico com dados simulados.
+
+Esse modo deverá permitir testar:
+
+- Leitura lógica de textos.
+- Extração.
+- Classificação.
+- Deduplicação.
+- Persistência.
+- Interface.
+
+O modo simulado deverá estar claramente identificado.
+
+Os resultados simulados nunca poderão ser apresentados como ofertas reais recebidas do Uber.
+
+---
+
+# 19. VALIDAÇÃO EM DISPOSITIVO FÍSICO
+
+Prepare o projeto para validação em celular Android real.
+
+A validação deverá seguir esta sequência:
+
+1. Compilar o projeto.
+2. Gerar APK.
+3. Instalar o aplicativo.
+4. Abrir o Copiloto Detector.
+5. Consultar as instruções de configuração.
+6. Habilitar manualmente o AccessibilityService.
+7. Abrir o Uber Driver.
+8. Confirmar a identificação do pacote.
+9. Aguardar uma oferta real.
+10. Verificar o recebimento de eventos.
+11. Verificar a leitura da árvore.
+12. Verificar os textos extraídos.
+13. Conferir os campos identificados.
+14. Conferir a deduplicação.
+15. Conferir o histórico.
+16. Conferir os tempos de processamento.
+17. Verificar o comportamento quando a oferta desaparece.
+
+Registrar:
+
+- Modelo do dispositivo.
+- Versão do Android.
+- Versão do aplicativo.
+- Data do teste.
+- Estado do serviço.
+- Resultado de cada etapa.
+- Limitações encontradas.
+
+Se não houver dispositivo físico disponível, declarar a validação física como pendente.
+
+Não substituir esse teste por uma simulação.
+
+---
+
+# 20. TRATAMENTO DE FALHAS E LIMITAÇÕES
+
+Implemente tratamento explícito para:
+
+- Serviço desabilitado.
+- Uber Driver não instalado.
+- Pacote não identificado.
+- Evento sem raiz acessível.
+- Árvore vazia.
+- Texto indisponível.
+- Leitura interrompida.
+- Oferta inconclusiva.
+- OCR indisponível.
+- Captura não autorizada.
+- Tela protegida.
+- Falha no banco de dados.
+- Falha de processamento.
+
+Cada falha deverá gerar um estado compreensível para o usuário e uma informação técnica para diagnóstico.
+
+Não ocultar falhas.
+
+Não apresentar informações inventadas.
+
+Não preencher campos com dados presumidos.
+
+Quando uma informação não estiver acessível, exibir claramente:
+
+- Não disponível.
+- Não reconhecido.
+- Leitura inconclusiva.
+
+Documentar quais limitações decorrem do Android, quais decorrem da interface do Uber e quais decorrem da implementação.
+
+---
+
+# 21. DOCUMENTAÇÃO OBRIGATÓRIA
+
+Produza documentação suficiente para que outro desenvolvedor consiga compreender, compilar, instalar e continuar o projeto.
+
+Entregue:
+
+## 21.1 README.md
+
+Deverá conter:
+
+- Descrição do aplicativo.
+- Objetivo.
+- Tecnologias.
+- Requisitos.
+- Estrutura.
+- Como abrir o projeto.
+- Como compilar.
+- Como gerar APK.
+- Como instalar.
+- Como habilitar a acessibilidade.
+- Como executar diagnóstico.
+- Como executar testes.
+- Limitações conhecidas.
+
+## 21.2 DOCUMENTACAO_TECNICA.md
+
+Deverá explicar:
+
+- Arquitetura.
+- Responsabilidade de cada camada.
+- Fluxo dos eventos.
+- Funcionamento do AccessibilityService.
+- Leitura da árvore.
+- Identificação de ofertas.
+- Extração de campos.
+- Deduplicação.
+- Persistência.
+- OCR.
+- Latência.
+- Tratamento de falhas.
+
+## 21.3 RELATORIO_DE_VALIDACAO.md
+
+Deverá apresentar:
+
+- O que foi implementado.
+- O que foi compilado.
+- Quais testes foram executados.
+- Quais testes passaram.
+- Quais testes falharam.
+- Quais funcionalidades foram verificadas.
+- Quais etapas dependem de dispositivo físico.
+- Quais limitações permanecem.
+
+Não afirmar que algo foi validado quando não foi.
+
+---
+
+# 22. ENTREGÁVEIS FINAIS
+
+A entrega deverá incluir:
+
+1. Projeto Android completo.
+2. Código-fonte Kotlin.
+3. Arquivos Gradle.
+4. AndroidManifest.xml.
+5. XML de configuração do AccessibilityService.
+6. Serviço real de acessibilidade.
+7. Leitor da árvore de acessibilidade.
+8. Motor de identificação de ofertas.
+9. Extrator de dados.
+10. Normalizadores.
+11. Mecanismo de deduplicação.
+12. Persistência local.
+13. Histórico funcional.
+14. Interface Jetpack Compose.
+15. Diagnóstico técnico.
+16. Medição de latência.
+17. OCR secundário, quando tecnicamente possível.
+18. Testes automatizados.
+19. README.md.
+20. Documentação técnica.
+21. Relatório de validação.
+22. APK instalável, quando o ambiente permitir.
+
+Não entregar somente trechos de código.
+
+Não deixar arquivos essenciais como pseudocódigo.
+
+Não deixar métodos obrigatórios vazios.
+
+Não substituir funcionalidades reais por telas demonstrativas.
+
+Se algum recurso não puder ser implementado no ambiente, identificar precisamente o que falta e entregar tudo o que puder ser concluído de maneira real.
+
+---
+
+# 23. CRITÉRIOS DE ACEITAÇÃO
+
+O projeto deverá ser avaliado por etapas independentes.
+
+| Etapa | Critério |
+|---|---|
+| Projeto | Estrutura Android válida |
+| Compilação | Build concluído sem erros |
+| Serviço | AccessibilityService concreto implementado |
+| Manifest | Declaração correta |
+| Configuração | XML válido |
+| Habilitação | Usuário consegue habilitar o serviço |
+| Eventos | Recebimento de eventos reais |
+| Pacote | Identificação do Uber Driver |
+| Árvore | Leitura de elementos acessíveis |
+| Extração | Interpretação dos dados disponíveis |
+| Classificação | Identificação baseada em evidências |
+| Deduplicação | Tratamento de eventos repetidos |
+| Banco | Persistência local funcional |
+| Interface | Atualização dos resultados |
+| Latência | Medição dos tempos internos |
+| Diagnóstico | Informações técnicas disponíveis |
+| Testes | Testes automatizados executados |
+| APK | Arquivo instalável gerado |
+| Dispositivo | Validação física documentada |
+
+Cada item deverá receber um estado:
+
+- CONCLUÍDO E VERIFICADO.
+- IMPLEMENTADO, MAS NÃO VALIDADO.
+- PARCIALMENTE IMPLEMENTADO.
+- PENDENTE.
+- BLOQUEADO POR LIMITAÇÃO TÉCNICA.
+
+Não utilizar a palavra “concluído” sem evidência correspondente.
+
+---
+
+# 24. ORDEM DE EXECUÇÃO OBRIGATÓRIA
+
+Execute o desenvolvimento na sequência abaixo.
+
+**FASE 1 — Inspeção e estrutura**
+- Verificar o ambiente.
+- Criar o projeto Android.
+- Configurar Gradle.
+- Configurar dependências.
+- Criar a estrutura de pacotes.
+- Garantir a compilação inicial.
+
+**FASE 2 — AccessibilityService**
+- Implementar a classe real.
+- Configurar Manifest.
+- Configurar XML.
+- Implementar recebimento de eventos.
+- Identificar o pacote monitorado.
+- Implementar logs técnicos.
+- Testar habilitação do serviço.
+
+**FASE 3 — Leitura da interface**
+- Implementar leitor de árvore.
+- Extrair textos.
+- Preservar informações estruturais.
+- Tratar elementos indisponíveis.
+- Medir tempo de leitura.
+
+**FASE 4 — Detecção**
+- Implementar classificação.
+- Criar máquina de estados.
+- Implementar identificação de possíveis ofertas.
+- Implementar deduplicação.
+- Testar eventos repetidos e atualizações.
+
+**FASE 5 — Extração**
+- Implementar valor monetário.
+- Implementar distâncias.
+- Implementar tempos.
+- Implementar origem e destino.
+- Implementar estados individuais dos campos.
+- Preservar textos originais.
+
+**FASE 6 — Armazenamento**
+- Configurar Room.
+- Criar entidades.
+- Criar DAOs.
+- Criar repositório.
+- Implementar histórico.
+- Implementar exclusão.
+
+**FASE 7 — Interface**
+- Criar Dashboard.
+- Criar histórico.
+- Criar diagnóstico.
+- Criar configurações.
+- Integrar os estados reais do serviço.
+
+**FASE 8 — OCR**
+- Avaliar necessidade.
+- Implementar fluxo secundário.
+- Implementar autorização de captura, se necessária.
+- Integrar ML Kit.
+- Registrar origem dos dados.
+
+**FASE 9 — Testes**
+- Executar testes unitários.
+- Executar testes de integração disponíveis.
+- Corrigir erros.
+- Verificar regressões.
+
+**FASE 10 — Entrega**
+- Gerar APK, quando possível.
+- Preparar instruções de instalação.
+- Gerar documentação.
+- Elaborar relatório de validação.
+- Identificar pendências físicas.
+
+Não avançar ignorando erros críticos das etapas anteriores.
+
+---
+
+# 25. REGRAS DE CONDUTA DURANTE O DESENVOLVIMENTO
+
+1. Não interrompa o trabalho para perguntar ao usuário sobre decisões técnicas comuns que podem ser tomadas por engenharia.
+2. Escolha soluções simples, estáveis e compatíveis com o objetivo.
+3. Não acrescente funcionalidades fora do escopo.
+4. Não substitua Kotlin por tecnologias web.
+5. Não substitua AccessibilityService por Gemini Live.
+6. Não substitua a leitura real por dados simulados.
+7. Não declare que o aplicativo está funcionando sem comprovação.
+8. Não esconda limitações do ambiente.
+9. Não deixe erros de compilação conhecidos sem explicação.
+10. Não crie arquivos vazios para aparentar completude.
+11. Não utilize APIs privadas ou métodos ocultos.
+12. Não implemente cliques ou decisões automáticas.
+13. Não faça OCR contínuo.
+14. Não envie dados de ofertas para serviços externos.
+15. Preserve a possibilidade de evolução da arquitetura.
+
+Se encontrar uma dificuldade, tente resolvê-la tecnicamente antes de interromper o desenvolvimento.
+
+Se a dificuldade for uma limitação real do ambiente, explique o bloqueio e continue com as partes independentes.
+
+---
+
+# 26. DIRETRIZ DE QUALIDADE: IMPLEMENTAÇÃO REAL, NÃO APARÊNCIA DE IMPLEMENTAÇÃO
+
+A prioridade não é produzir a maior quantidade de arquivos ou uma interface visualmente sofisticada.
+
+A prioridade é entregar um sistema funcional, verificável e organizado.
+
+Considere os seguintes exemplos de implementação inadequada:
+
+- Criar uma tela dizendo “Monitoramento ativo” sem verificar o estado real do serviço.
+- Criar uma classe AccessibilityService que não esteja declarada no Manifest.
+- Criar um botão que simula a detecção de uma oferta real.
+- Apresentar dados fictícios no Dashboard como se tivessem sido extraídos do Uber.
+- Criar uma função de OCR que nunca recebe uma imagem autorizada.
+- Criar um histórico alimentado exclusivamente por dados de demonstração.
+- Medir o tempo de uma simulação e apresentá-lo como latência real.
+- Declarar que o aplicativo reconhece ofertas sem testar a leitura da interface.
+
+Essas situações não serão consideradas implementação válida.
+
+Toda informação apresentada como real deverá ter origem em um evento real ou em um registro efetivamente produzido pelo sistema.
+
+Dados de diagnóstico simulados deverão estar identificados como simulação.
+
+---
+
+# 27. VISÃO DE EVOLUÇÃO DO COPILOTO UBER
+
+Embora esta versão tenha escopo restrito, organize a arquitetura para futuras integrações.
+
+A evolução prevista poderá incluir:
+
+- Motor de análise financeira.
+- Cálculo de rentabilidade por viagem.
+- Análise de distância e tempo.
+- Recomendações ao motorista.
+- Histórico analítico.
+- Indicadores operacionais.
+- Assistente inteligente.
+
+Nesta versão, entretanto, não implemente essas funcionalidades.
+
+O detector deverá fornecer futuramente dados estruturados e confiáveis para os módulos seguintes.
+
+A separação entre detecção, extração, armazenamento e análise deverá ser preservada.
+
+---
+
+# 28. INSTRUÇÃO FINAL — INICIAR O DESENVOLVIMENTO
+
+Comece agora pela inspeção do ambiente e pela criação do projeto Android nativo.
+
+Em seguida, implemente primeiro o AccessibilityService real e valide seu funcionamento antes de construir as demais camadas.
+
+Prossiga pelas fases estabelecidas até concluir todas as funcionalidades tecnicamente possíveis.
+
+Não responda apenas com uma explicação de como o aplicativo poderia ser desenvolvido.
+
+Não entregue apenas um plano de execução.
+
+Não entregue somente um protótipo visual.
+
+**CRIE OS ARQUIVOS, IMPLEMENTE O CÓDIGO, INTEGRE OS COMPONENTES, EXECUTE OS TESTES DISPONÍVEIS, CORRIJA OS ERROS E GERE O APK QUANDO O AMBIENTE PERMITIR.**
+
+Ao final, apresente um relatório objetivo contendo:
+
+1. O que foi efetivamente desenvolvido.
+2. Onde está o projeto completo.
+3. Se a compilação foi concluída.
+4. Se o APK foi gerado e onde está localizado.
+5. Quais testes foram executados e seus resultados.
+6. Se o AccessibilityService foi implementado e declarado corretamente.
+7. Se foi possível validar eventos reais.
+8. Quais etapas ainda dependem de um celular físico.
+9. Quais limitações técnicas foram identificadas.
+10. Quais são os próximos passos necessários para validar o detector com ofertas reais.
+
+**RESULTADO FINAL DESEJADO: UM APLICATIVO ANDROID NATIVO, INSTALÁVEL, COM ACCESSIBILITYSERVICE REAL, CAPAZ DE MONITORAR OS EVENTOS DISPONIBILIZADOS PELO ANDROID DURANTE O USO DO UBER DRIVER, IDENTIFICAR POSSÍVEIS OFERTAS, EXTRAIR AS INFORMAÇÕES DISPONÍVEIS, REGISTRAR OS RESULTADOS E MEDIR O TEMPO DE PROCESSAMENTO.**
+
+Esta é a primeira etapa tecnológica do COPILOTO UBER. A confiabilidade do detector é mais importante do que a quantidade de funcionalidades. Construa uma base técnica real, estável, auditável e preparada para evolução.

@@ -1,0 +1,6 @@
+{
+  "name": "Copiloto Detector",
+  "description": "Aplicativo Android nativo para detecção automática e auditoria técnica de ofertas do Uber Driver via AccessibilityService, persistência local em Room e OCR secundário com ML Kit.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
